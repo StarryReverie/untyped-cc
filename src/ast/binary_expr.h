@@ -20,7 +20,7 @@ public:
     BinaryExpr(TokenType op, unique_ptr<Expr> left, unique_ptr<Expr> right)
         : op_(op), left_(std::move(left)), right_(std::move(right)) {}
 
-    void accept(AstVisitor* v) const override { v->visit(*this); }
+    void accept(AstVisitor* v) const override { v->visit_binary_expr(*this); }
 
     TokenType get_op() const { return op_; }
     const Expr& get_left() const { return *left_; }

@@ -17,7 +17,7 @@ class BlockStmt : public Stmt {
 public:
     explicit BlockStmt(vector<unique_ptr<Stmt>> stmts) : stmts_(std::move(stmts)) {}
 
-    void accept(AstVisitor* v) const override { v->visit(*this); }
+    void accept(AstVisitor* v) const override { v->visit_block_stmt(*this); }
 
     const vector<unique_ptr<Stmt>>& get_stmts() const { return stmts_; }
 };

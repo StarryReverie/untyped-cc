@@ -15,7 +15,7 @@ class ReturnStmt : public Stmt {
 public:
     explicit ReturnStmt(unique_ptr<Expr> value) : value_(std::move(value)) {}
 
-    void accept(AstVisitor* v) const override { v->visit(*this); }
+    void accept(AstVisitor* v) const override { v->visit_return_stmt(*this); }
 
     const Expr& get_value() const { return *value_; }
 };

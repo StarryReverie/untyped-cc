@@ -22,7 +22,7 @@ public:
           then_branch_(std::move(then_branch)),
           else_branch_(std::move(else_branch)) {}
 
-    void accept(AstVisitor* v) const override { v->visit(*this); }
+    void accept(AstVisitor* v) const override { v->visit_if_stmt(*this); }
 
     const Expr& get_condition() const { return *condition_; }
     const Stmt& get_then() const { return *then_branch_; }

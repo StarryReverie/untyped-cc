@@ -15,7 +15,7 @@ class ExprStmt : public Stmt {
 public:
     explicit ExprStmt(unique_ptr<Expr> expr) : expr_(std::move(expr)) {}
 
-    void accept(AstVisitor* v) const override { v->visit(*this); }
+    void accept(AstVisitor* v) const override { v->visit_expr_stmt(*this); }
 
     const Expr& get_expr() const { return *expr_; }
 };

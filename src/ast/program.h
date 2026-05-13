@@ -19,7 +19,7 @@ public:
     explicit Program(vector<unique_ptr<FuncDef>> functions)
         : functions_(std::move(functions)) {}
 
-    void accept(AstVisitor* v) const override { v->visit(*this); }
+    void accept(AstVisitor* v) const override { v->visit_program(*this); }
 
     const vector<unique_ptr<FuncDef>>& get_functions() const { return functions_; }
 };

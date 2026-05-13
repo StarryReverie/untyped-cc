@@ -21,7 +21,7 @@ public:
     CallExpr(string callee, vector<unique_ptr<Expr>> args)
         : callee_(std::move(callee)), args_(std::move(args)) {}
 
-    void accept(AstVisitor* v) const override { v->visit(*this); }
+    void accept(AstVisitor* v) const override { v->visit_call_expr(*this); }
 
     const string& get_callee() const { return callee_; }
     const vector<unique_ptr<Expr>>& get_args() const { return args_; }

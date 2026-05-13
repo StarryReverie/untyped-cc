@@ -7,12 +7,12 @@ namespace ast {
 
 class BreakStmt : public Stmt {
 public:
-    void accept(AstVisitor* v) const override { v->visit(*this); }
+    void accept(AstVisitor* v) const override { v->visit_break_stmt(*this); }
 };
 
 class ContinueStmt : public Stmt {
 public:
-    void accept(AstVisitor* v) const override { v->visit(*this); }
+    void accept(AstVisitor* v) const override { v->visit_continue_stmt(*this); }
 };
 
 }  // namespace ast

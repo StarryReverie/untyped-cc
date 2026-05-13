@@ -24,7 +24,7 @@ class VarDeclStmt : public Stmt {
 public:
     explicit VarDeclStmt(vector<VarDecl> decls) : decls_(std::move(decls)) {}
 
-    void accept(AstVisitor* v) const override { v->visit(*this); }
+    void accept(AstVisitor* v) const override { v->visit_var_decl_stmt(*this); }
 
     const vector<VarDecl>& get_decls() const { return decls_; }
 };

@@ -30,7 +30,7 @@ public:
           params_(std::move(params)),
           body_(std::move(body)) {}
 
-    void accept(AstVisitor* v) const override { v->visit(*this); }
+    void accept(AstVisitor* v) const override { v->visit_func_def(*this); }
 
     const string& get_return_type() const { return return_type_; }
     const string& get_name() const { return name_; }

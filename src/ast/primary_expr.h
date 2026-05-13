@@ -15,7 +15,7 @@ class ConstExpr : public Expr {
 public:
     explicit ConstExpr(int value) : value_(value) {}
 
-    void accept(AstVisitor* v) const override { v->visit(*this); }
+    void accept(AstVisitor* v) const override { v->visit_const_expr(*this); }
 
     int get_value() const { return value_; }
 };
@@ -26,7 +26,7 @@ class IdentExpr : public Expr {
 public:
     explicit IdentExpr(string name) : name_(std::move(name)) {}
 
-    void accept(AstVisitor* v) const override { v->visit(*this); }
+    void accept(AstVisitor* v) const override { v->visit_ident_expr(*this); }
 
     const string& get_name() const { return name_; }
 };

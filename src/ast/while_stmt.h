@@ -17,7 +17,7 @@ public:
     WhileStmt(unique_ptr<Expr> condition, unique_ptr<Stmt> body)
         : condition_(std::move(condition)), body_(std::move(body)) {}
 
-    void accept(AstVisitor* v) const override { v->visit(*this); }
+    void accept(AstVisitor* v) const override { v->visit_while_stmt(*this); }
 
     const Expr& get_condition() const { return *condition_; }
     const Stmt& get_body() const { return *body_; }

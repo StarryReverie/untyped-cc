@@ -19,7 +19,7 @@ public:
     UnaryExpr(TokenType op, unique_ptr<Expr> operand)
         : op_(op), operand_(std::move(operand)) {}
 
-    void accept(AstVisitor* v) const override { v->visit(*this); }
+    void accept(AstVisitor* v) const override { v->visit_unary_expr(*this); }
 
     TokenType get_op() const { return op_; }
     const Expr& get_operand() const { return *operand_; }
