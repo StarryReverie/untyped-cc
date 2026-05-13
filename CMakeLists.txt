@@ -32,7 +32,7 @@ set(STRICT_WARNINGS
     -Wnon-virtual-dtor
 )
 
-file(GLOB COMPILER_SOURCES "src/*.cpp")
+file(GLOB_RECURSE COMPILER_SOURCES "src/*.cpp")
 list(FILTER COMPILER_SOURCES EXCLUDE REGEX "src/main\\.cpp$")
 
 add_executable(Compilerlab4
@@ -41,6 +41,7 @@ add_executable(Compilerlab4
 )
 target_compile_options(Compilerlab4 PRIVATE ${STRICT_WARNINGS})
 target_compile_features(Compilerlab4 PRIVATE cxx_std_14)
+target_include_directories(Compilerlab4 PRIVATE ${CMAKE_SOURCE_DIR}/src)
 
 include(FetchContent)
 FetchContent_Declare(
@@ -52,11 +53,13 @@ FetchContent_MakeAvailable(Catch2)
 
 enable_testing()
 
-file(GLOB TEST_SOURCES "tests/*.cpp")
+file(GLOB_RECURSE TEST_SOURCES "tests/*.cpp")
 add_executable(tests ${TEST_SOURCES} ${COMPILER_SOURCES})
 target_compile_options(tests PRIVATE ${STRICT_WARNINGS})
 target_link_libraries(tests PRIVATE Catch2::Catch2WithMain)
 target_compile_features(tests PRIVATE cxx_std_14)
 target_include_directories(tests PRIVATE ${CMAKE_SOURCE_DIR}/src)
 
-add_test(NAME unit_tests COMMAND tests)
+list(APPEND CMAKE_MODULE_PATH ${catch2_SOURCE_DIR}/extras)
+include(Catch)
+catch_discover_tests(tests)
