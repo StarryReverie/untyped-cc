@@ -37,6 +37,8 @@
               pkgs.just
               pkgs.nixfmt
               pkgs.nixfmt-tree
+              pkgs.unzip
+              pkgs.zip
             ];
           };
         };
